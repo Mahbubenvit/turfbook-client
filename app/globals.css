@@ -98,3 +98,9 @@ html.dark { color-scheme: dark; }
 .dark .chip-active { background-color: #ee6414; border-color: #ee6414; color: #fff; }
 .dark input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #0f1729 inset; -webkit-text-fill-color: #f1f4fb; }
 body, .card, .input, .btn-ghost, .chip { transition: background-color .25s, color .25s, border-color .25s; }
+.dark .bg-amber-100 { background-color: #4a3512; } .dark .text-amber-800 { color: #fcd34d; } .dark .bg-amber-50 { background-color: #3a2c12; }
+.dark .bg-sky-100 { background-color: #12344a; } .dark .text-sky-800 { color: #7dd3fc; }
+.dark .bg-green-100 { background-color: #12391f; } .dark .text-green-800 { color: #86efac; }
+.dark .bg-violet-100, .dark .bg-violet-50 { background-color: #2c1f4a; } .dark .text-violet-800 { color: #c4b5fd; }
+.dark .text-gray-700.bg-gray-200 { color: #cbd3e6; }
+.dark .border-red-300 { border-color: #7f2d3a; } .dark .text-red-600 { color: #f19aa8; }
