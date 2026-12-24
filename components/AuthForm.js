@@ -99,15 +99,14 @@ export default function AuthForm({ mode }) {
         {!isRegister && process.env.NEXT_PUBLIC_DEMO_LOGINS === "true" && (
           <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 text-sm">
             <p className="mb-2 font-medium text-emerald-800">Demo accounts</p>
-            <button type="button" className="btn-ghost w-full !justify-between !py-2"
-              onClick={() => setForm({ ...form, email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL || "", password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || "" })}>
-              <span>🏟️ Turf owner</span><span className="text-xs text-gray-500">fill the form</span>
-            </button>
-            <button type="button" className="btn-ghost mt-2 w-full !justify-between !py-2"
-              onClick={() => setForm({ ...form, email: process.env.NEXT_PUBLIC_DEMO_PLAYER_EMAIL || "", password: process.env.NEXT_PUBLIC_DEMO_PLAYER_PASSWORD || "" })}>
-              <span>⚽ Player</span><span className="text-xs text-gray-500">fill the form</span>
-            </button>
-            <p className="mt-2 text-xs text-gray-500">Players book and pay; owners add turfs and approve bookings. Press Login after filling.</p>
+            {[["owner", "🏟️ Turf owner"], ["player", "⚽ Player"]].map(([role, label]) => (
+              <button key={role} type="button" disabled={auth.isPending}
+                className="btn-ghost mb-2 w-full !justify-between !py-2"
+                onClick={() => auth.mutate({ path: "/auth/demo", body: { role } })}>
+                <span>{label}</span><span className="text-xs text-gray-500">one-click login</span>
+              </button>
+            ))}
+            <p className="mt-2 text-xs text-gray-500">Players book and pay; owners add turfs and approve bookings.</p>
           </div>
         )}
 

@@ -25,8 +25,8 @@ All dashboards read real data from the database.
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@turf.com` | `<demo admin password>` |
-| Turf owner | `owner@turf.com` | `<demo owner password>` (one-click on the login page in demo mode) |
-| Player | register a new account | |
+| Turf owner | `owner@turf.com` | `<demo owner password>` (or the one-click button on the login page) |
+| Player | `player@turf.com` | `<demo player password>` (or the one-click button) |
 
 **Test payment:** card `4242 4242 4242 4242`, any future expiry, any 3-digit CVC. The booking page has a "Demo payment" panel with copy buttons and a declined-card option.
 
@@ -73,7 +73,7 @@ The server must be running too (see the server README).
 | `API_URL` | Backend URL the `/api` proxy forwards to (for example `http://localhost:5050`) |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth client ID (public by design) |
 | `NEXT_PUBLIC_DEMO_PAYMENTS` | `true` shows the test-card helper on the booking page. Set `false` with live Stripe keys. |
-| `NEXT_PUBLIC_DEMO_LOGINS`, `NEXT_PUBLIC_DEMO_OWNER_EMAIL`, `NEXT_PUBLIC_DEMO_OWNER_PASSWORD` | Optional one-click demo owner login. Anything starting with `NEXT_PUBLIC_` is visible in the browser, so remove these for a real deployment. |
+| `NEXT_PUBLIC_DEMO_LOGINS` | `true` shows one-click **Turf owner** and **Player** login buttons. They call `POST /api/auth/demo` on the server, so no password is stored in the browser. Turn the endpoint off with `DEMO_LOGINS=off` on the server. |
 
 ## Deploy
 
