@@ -1,11 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Script from "next/script";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { ErrorText } from "./States";
+
+// demo account-এর email (গোপন কিছু নয়); password browser-এ থাকে না, server-ই লগইন করায়
+const DEMO_EMAILS = { owner: "owner@turf.com", player: "player@turf.com" };
+const MASK = "••••••••";
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function AuthForm({ mode }) {
   const isRegister = mode === "register";
@@ -16,6 +21,32 @@ export default function AuthForm({ mode }) {
   const target = next && /^\/(?![\/\\])/.test(next) ? next : "/dashboard";
   const startRole = useSearchParams().get("role") === "owner" ? "owner" : "player";
   const [form, setForm] = useState({ name: "", email: "", password: "", role: startRole });
+
+  const [demoRole, setDemoRole] = useState(null); // সেট থাকলে Login চাপলে demo লগইন হয়
+  const [typing, setTyping] = useState(false);
+  const fillRun = useRef(0);
+
+  // email ও password ধীরে ধীরে লিখে দেখাই; তারপর ব্যবহারকারী নিজে Login চাপে
+  async function fillDemo(role) {
+    const run = ++fillRun.current;
+    setDemoRole(null);
+    setTyping(true);
+    setForm((f) => ({ ...f, email: "", password: "" }));
+    const email = DEMO_EMAILS[role];
+    for (let i = 1; i <= email.length; i++) {
+      await sleep(45);
+      if (fillRun.current !== run) return;
+      setForm((f) => ({ ...f, email: email.slice(0, i) }));
+    }
+    await sleep(250);
+    for (let i = 1; i <= MASK.length; i++) {
+      await sleep(70);
+      if (fillRun.current !== run) return;
+      setForm((f) => ({ ...f, password: MASK.slice(0, i) }));
+    }
+    setDemoRole(role);
+    setTyping(false);
+  }
 
   const auth = useMutation({
     mutationFn: ({ path, body }) => api(path, { method: "POST", body }),
@@ -28,6 +59,10 @@ export default function AuthForm({ mode }) {
   function submit(event) {
     event.preventDefault();
     const { name, email, password, role } = form;
+    if (demoRole && !isRegister) {
+      auth.mutate({ path: "/auth/demo", body: { role: demoRole } });
+      return;
+    }
     auth.mutate({
       path: `/auth/${mode}`,
       body: isRegister ? { name, email, password, role } : { email, password },
@@ -44,7 +79,12 @@ export default function AuthForm({ mode }) {
 
   const field = (key, props) => (
     <input className="input" required value={form[key]}
-      onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} />
+      onChange={(e) => {
+        fillRun.current++; // নিজে লিখলে demo বন্ধ
+        setDemoRole(null);
+        setTyping(false);
+        setForm({ ...form, [key]: e.target.value });
+      }} {...props} />
   );
 
   const [show, setShow] = useState(false);
@@ -91,7 +131,7 @@ export default function AuthForm({ mode }) {
             </button>
           </div>
           <ErrorText error={auth.error} />
-          <button className="btn w-full !py-3" disabled={auth.isPending}>
+          <button className={`btn w-full !py-3 ${demoRole ? "pulse-ring" : ""}`} disabled={auth.isPending || typing}>
             {auth.isPending ? "Please wait..." : isRegister ? "Create account" : "Login"}
           </button>
         </form>
@@ -100,13 +140,15 @@ export default function AuthForm({ mode }) {
           <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 text-sm">
             <p className="mb-2 font-medium text-emerald-800">Demo accounts</p>
             {[["owner", "🏟️ Turf owner"], ["player", "⚽ Player"]].map(([role, label]) => (
-              <button key={role} type="button" disabled={auth.isPending}
-                className="btn-ghost mb-2 w-full !justify-between !py-2"
-                onClick={() => auth.mutate({ path: "/auth/demo", body: { role } })}>
-                <span>{label}</span><span className="text-xs text-gray-500">one-click login</span>
+              <button key={role} type="button" disabled={auth.isPending || typing}
+                className={`btn-ghost mb-2 w-full !justify-between !py-2 ${demoRole === role ? "!border-emerald-600" : ""}`}
+                onClick={() => fillDemo(role)}>
+                <span>{label}</span><span className="text-xs text-gray-500">fill the form</span>
               </button>
             ))}
-            <p className="mt-2 text-xs text-gray-500">Players book and pay; owners add turfs and approve bookings.</p>
+            <p className="mt-2 text-xs text-gray-500">
+              {demoRole ? "✅ Demo details filled in. Now press Login." : "Pick an account to fill the form, then press Login."}
+            </p>
           </div>
         )}
 

@@ -73,7 +73,7 @@ The server must be running too (see the server README).
 | `API_URL` | Backend URL the `/api` proxy forwards to (for example `http://localhost:5050`) |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth client ID (public by design) |
 | `NEXT_PUBLIC_DEMO_PAYMENTS` | `true` shows the test-card helper on the booking page. Set `false` with live Stripe keys. |
-| `NEXT_PUBLIC_DEMO_LOGINS` | Shown by default. Set `false` to hide the one-click **Turf owner** and **Player** login buttons. They call `POST /api/auth/demo` on the server, so no password is stored in the browser. Turn the endpoint off with `DEMO_LOGINS=off` on the server. |
+| `NEXT_PUBLIC_DEMO_LOGINS` | Shown by default. Set `false` to hide the one-click **Turf owner** and **Player** login buttons. They fill in the login form, and pressing Login calls `POST /api/auth/demo`, so no password is stored in the browser. Turn the endpoint off with `DEMO_LOGINS=off` on the server. |
 
 ## Deploy
 
