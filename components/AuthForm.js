@@ -103,7 +103,11 @@ export default function AuthForm({ mode }) {
               onClick={() => setForm({ ...form, email: process.env.NEXT_PUBLIC_DEMO_OWNER_EMAIL || "", password: process.env.NEXT_PUBLIC_DEMO_OWNER_PASSWORD || "" })}>
               <span>🏟️ Turf owner</span><span className="text-xs text-gray-500">fill the form</span>
             </button>
-            <p className="mt-2 text-xs text-gray-500">Owners can add turfs and approve bookings. Press Login after filling.</p>
+            <button type="button" className="btn-ghost mt-2 w-full !justify-between !py-2"
+              onClick={() => setForm({ ...form, email: process.env.NEXT_PUBLIC_DEMO_PLAYER_EMAIL || "", password: process.env.NEXT_PUBLIC_DEMO_PLAYER_PASSWORD || "" })}>
+              <span>⚽ Player</span><span className="text-xs text-gray-500">fill the form</span>
+            </button>
+            <p className="mt-2 text-xs text-gray-500">Players book and pay; owners add turfs and approve bookings. Press Login after filling.</p>
           </div>
         )}
 
