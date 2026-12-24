@@ -96,7 +96,7 @@ export default function AuthForm({ mode }) {
           </button>
         </form>
 
-        {!isRegister && process.env.NEXT_PUBLIC_DEMO_LOGINS === "true" && (
+        {!isRegister && process.env.NEXT_PUBLIC_DEMO_LOGINS !== "false" && (
           <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 text-sm">
             <p className="mb-2 font-medium text-emerald-800">Demo accounts</p>
             {[["owner", "🏟️ Turf owner"], ["player", "⚽ Player"]].map(([role, label]) => (
