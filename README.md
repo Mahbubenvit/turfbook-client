@@ -2,9 +2,9 @@
 
 Next.js frontend for **TurfBook**, a turf booking app where players book hourly slots on football, cricket, basketball, tennis and badminton turfs, pay online, and turf owners approve the bookings.
 
-- **Server repo:** `<link to turf_server repo>`
-- **Live client:** `<live client URL>`
-- **Live API:** `<live server URL>`
+- **Server repo:** `https://github.com/Mahbubenvit/turfbook-server`
+- **Live client:** `https://turfbook-mahbub.vercel.app`
+- **Live API:** `https://turfbook-server-7p85.onrender.com`
 
 ## The problem
 
