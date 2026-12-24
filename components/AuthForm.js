@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 import { ErrorText } from "./States";
 
 // demo account-এর email (গোপন কিছু নয়); password browser-এ থাকে না, server-ই লগইন করায়
-const DEMO_EMAILS = { owner: "owner@turf.com", player: "player@turf.com" };
+const DEMO_EMAILS = { owner: "owner@turf.com", player: "player@turf.com", admin: "admin.demo@turf.com" };
 const MASK = "••••••••";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -139,7 +139,7 @@ export default function AuthForm({ mode }) {
         {!isRegister && process.env.NEXT_PUBLIC_DEMO_LOGINS !== "false" && (
           <div className="rounded-xl border border-dashed border-emerald-300 bg-emerald-50/60 p-3 text-sm">
             <p className="mb-2 font-medium text-emerald-800">Demo accounts</p>
-            {[["owner", "🏟️ Turf owner"], ["player", "⚽ Player"]].map(([role, label]) => (
+            {[["owner", "🏟️ Turf owner"], ["player", "⚽ Player"], ["admin", "🛡️ Admin"]].map(([role, label]) => (
               <button key={role} type="button" disabled={auth.isPending || typing}
                 className={`btn-ghost mb-2 w-full !justify-between !py-2 ${demoRole === role ? "!border-emerald-600" : ""}`}
                 onClick={() => fillDemo(role)}>

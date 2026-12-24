@@ -24,7 +24,7 @@ All dashboards read real data from the database.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@turf.com` | `<demo admin password>` |
+| Admin | `admin.demo@turf.com` | see `scripts/seed.js` in the server repo (or use the one-click **Admin** button) |
 | Turf owner | `owner@turf.com` | `<demo owner password>` (or the one-click button on the login page) |
 | Player | `player@turf.com` | `<demo player password>` (or the one-click button) |
 
@@ -73,7 +73,7 @@ The server must be running too (see the server README).
 | `API_URL` | Backend URL the `/api` proxy forwards to (for example `http://localhost:5050`) |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth client ID (public by design) |
 | `NEXT_PUBLIC_DEMO_PAYMENTS` | `true` shows the test-card helper on the booking page. Set `false` with live Stripe keys. |
-| `NEXT_PUBLIC_DEMO_LOGINS` | Shown by default. Set `false` to hide the one-click **Turf owner** and **Player** login buttons. They fill in the login form, and pressing Login calls `POST /api/auth/demo`, so no password is stored in the browser. Turn the endpoint off with `DEMO_LOGINS=off` on the server. |
+| `NEXT_PUBLIC_DEMO_LOGINS` | Shown by default. Set `false` to hide the one-click **Turf owner**, **Player** and **Admin** login buttons. They fill in the login form, and pressing Login calls `POST /api/auth/demo`, so no password is stored in the browser. Turn the endpoint off with `DEMO_LOGINS=off` on the server. |
 
 ## Deploy
 
